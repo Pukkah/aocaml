@@ -42,17 +42,17 @@ let part1 input =
 let box_power ?(debug = false) box_nr lenses =
   OrdMap.mapi
     (fun lens_nr label focal_len ->
-      let power = (1 + box_nr) * (1 + lens_nr) * focal_len in
-      if debug
-      then
-        Printf.printf
-          "%s: %d * %d * %d = %d\n"
-          label
-          (box_nr + 1)
-          (lens_nr + 1)
-          focal_len
-          power;
-      power)
+       let power = (1 + box_nr) * (1 + lens_nr) * focal_len in
+       if debug
+       then
+         Printf.printf
+           "%s: %d * %d * %d = %d\n"
+           label
+           (box_nr + 1)
+           (lens_nr + 1)
+           focal_len
+           power;
+       power)
     lenses
   |> List.fold_left ( + ) 0
 ;;

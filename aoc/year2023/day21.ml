@@ -33,11 +33,11 @@ let parse_input input =
   |> fun grid ->
   List.iteri
     (fun y line ->
-      String.iteri
-        (fun x c ->
-          grid.(x).(y) <- c;
-          if c = 'S' then start := x, y)
-        line)
+       String.iteri
+         (fun x c ->
+            grid.(x).(y) <- c;
+            if c = 'S' then start := x, y)
+         line)
     lines;
   !start, grid
 ;;
@@ -48,13 +48,14 @@ let part1 grid start steps =
   and max_x = Array.length grid.(0) - 1
   and max_y = Array.length grid - 1 in
   let rec aux (x, y) steps =
-    if (not (MoveSet.mem (x, y, steps) !visited))
-       && steps >= 0
-       && x >= 0
-       && x <= max_x
-       && y >= 0
-       && y <= max_y
-       && grid.(x).(y) <> '#'
+    if
+      (not (MoveSet.mem (x, y, steps) !visited))
+      && steps >= 0
+      && x >= 0
+      && x <= max_x
+      && y >= 0
+      && y <= max_y
+      && grid.(x).(y) <> '#'
     then
       if steps = 0
       then reachable := VecSet.add (x, y) !reachable

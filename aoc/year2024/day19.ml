@@ -12,11 +12,11 @@ let arrangements_count patterns design =
     then
       List.iter
         (fun substring ->
-          let len = String.length substring in
-          if i + len <= String.length design
-          then (
-            let sub = String.sub design i len in
-            if sub = substring then arr.(i + len) <- arr.(i + len) + arr.(i)))
+           let len = String.length substring in
+           if i + len <= String.length design
+           then (
+             let sub = String.sub design i len in
+             if sub = substring then arr.(i + len) <- arr.(i + len) + arr.(i)))
         patterns
   done;
   arr.(String.length design)

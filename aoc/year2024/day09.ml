@@ -2,9 +2,9 @@ let parse input =
   let arr = Dynarray.create () in
   String.iteri
     (fun i c ->
-      for _ = 1 to int_of_char c - 48 do
-        Dynarray.add_last arr (if i mod 2 = 0 then i / 2 else -1)
-      done)
+       for _ = 1 to int_of_char c - 48 do
+         Dynarray.add_last arr (if i mod 2 = 0 then i / 2 else -1)
+       done)
     input;
   arr
 ;;
@@ -35,12 +35,12 @@ let parse2 input =
   and blocks = ref [] in
   String.iteri
     (fun j c ->
-      let len = int_of_char c - 48 in
-      if len <> 0
-      then (
-        blocks
-        := { idx = !i; len; value = (if j mod 2 = 0 then j / 2 else -1) } :: !blocks;
-        i := !i + len))
+       let len = int_of_char c - 48 in
+       if len <> 0
+       then (
+         blocks
+         := { idx = !i; len; value = (if j mod 2 = 0 then j / 2 else -1) } :: !blocks;
+         i := !i + len))
     input;
   List.rev !blocks
 ;;
@@ -71,12 +71,12 @@ let part2 input =
     blocks
   |> List.fold_left
        (fun acc item ->
-         if item.value = -1
-         then acc
-         else
-           Seq.ints item.idx
-           |> Seq.take item.len
-           |> Seq.fold_left (fun acc m -> acc + (m * item.value)) acc)
+          if item.value = -1
+          then acc
+          else
+            Seq.ints item.idx
+            |> Seq.take item.len
+            |> Seq.fold_left (fun acc m -> acc + (m * item.value)) acc)
        0
 ;;
 

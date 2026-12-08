@@ -22,17 +22,17 @@ let part2 input =
   and occurrances = Hashtbl.create 26 in
   List.iter
     (fun right ->
-      if Hashtbl.mem occurrances right
-      then Hashtbl.replace occurrances right (Hashtbl.find occurrances right + 1)
-      else Hashtbl.add occurrances right 1)
+       if Hashtbl.mem occurrances right
+       then Hashtbl.replace occurrances right (Hashtbl.find occurrances right + 1)
+       else Hashtbl.add occurrances right 1)
     right;
   List.fold_left
     (fun acc left ->
-      acc
-      +
-      match Hashtbl.find_opt occurrances left with
-      | Some right -> left * right
-      | None -> 0)
+       acc
+       +
+       match Hashtbl.find_opt occurrances left with
+       | Some right -> left * right
+       | None -> 0)
     0
     left
 ;;

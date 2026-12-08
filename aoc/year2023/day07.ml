@@ -82,7 +82,7 @@ let part1 = solve hands
 let part2 =
   List.map
     (fun (hand, score) ->
-      List.map (fun card -> if card = 11 then joker else card) hand, score)
+       List.map (fun card -> if card = 11 then joker else card) hand, score)
     hands
   |> solve
 ;;

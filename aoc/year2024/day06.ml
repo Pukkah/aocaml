@@ -26,7 +26,7 @@ let parse input =
   and init_pos =
     Array.find_mapi
       (fun x row ->
-        Array.find_mapi (fun y c -> if c = '^' then Some (x, y) else None) row)
+         Array.find_mapi (fun y c -> if c = '^' then Some (x, y) else None) row)
       map
     |> Option.get
   in

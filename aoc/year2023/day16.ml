@@ -38,11 +38,12 @@ module PosSet = Set.Make (struct
 let solve start dir grid =
   let seen = ref MoveSet.empty in
   let rec walk (x, y) (vx, vy) =
-    if (not @@ MoveSet.mem (x, y, vx, vy) !seen)
-       && y >= 0
-       && y < Array.length grid
-       && x >= 0
-       && x < Array.length grid.(0)
+    if
+      (not @@ MoveSet.mem (x, y, vx, vy) !seen)
+      && y >= 0
+      && y < Array.length grid
+      && x >= 0
+      && x < Array.length grid.(0)
     then (
       seen := MoveSet.add (x, y, vx, vy) !seen;
       match grid.(y).(x), (vx, vy) with

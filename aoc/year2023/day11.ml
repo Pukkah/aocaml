@@ -27,20 +27,20 @@ let galaxies, empty_x, empyt_y =
     lines
     |> List.fold_left
          (fun (g, ox, ey) (y, line) ->
-           let res =
-             String.to_seqi line
-             |> Seq.fold_left
-                  (fun acc (x, c) -> if c = '#' then PosSet.add (x, y) acc else acc)
-                  PosSet.empty
-           in
-           if PosSet.is_empty res
-           then g, ox, IntSet.add y ey
-           else
-             ( PosSet.union g res
-             , IntSet.union
-                 ox
-                 (PosSet.to_seq res |> Seq.map (fun (x, _) -> x) |> IntSet.of_seq)
-             , ey ))
+            let res =
+              String.to_seqi line
+              |> Seq.fold_left
+                   (fun acc (x, c) -> if c = '#' then PosSet.add (x, y) acc else acc)
+                   PosSet.empty
+            in
+            if PosSet.is_empty res
+            then g, ox, IntSet.add y ey
+            else
+              ( PosSet.union g res
+              , IntSet.union
+                  ox
+                  (PosSet.to_seq res |> Seq.map (fun (x, _) -> x) |> IntSet.of_seq)
+              , ey ))
          (* galaxies, occupied_x, empyt_y *)
          (PosSet.empty, IntSet.empty, IntSet.empty)
   in
@@ -70,8 +70,8 @@ let get_distance (x1, y1) (x2, y2) mult =
 let solve mult =
   PosSet.fold
     (fun a acc ->
-      let _, _, to_check = PosSet.split a galaxies in
-      acc + PosSet.fold (fun b iacc -> iacc + get_distance a b mult) to_check 0)
+       let _, _, to_check = PosSet.split a galaxies in
+       acc + PosSet.fold (fun b iacc -> iacc + get_distance a b mult) to_check 0)
     galaxies
     0
 ;;

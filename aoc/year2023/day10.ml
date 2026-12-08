@@ -40,7 +40,7 @@ let pipes =
   List.flatten
   @@ List.mapi
        (fun y line ->
-         List.mapi (fun x c -> pipe_opt x y c) @@ List.of_seq @@ String.to_seq line)
+          List.mapi (fun x c -> pipe_opt x y c) @@ List.of_seq @@ String.to_seq line)
        lines
   |> List.filter_map (fun x -> x)
 ;;
@@ -98,23 +98,23 @@ let calc_part2 () =
   let last = ref ' ' in
   List.iteri
     (fun y line ->
-      let count = ref 0 in
-      List.iteri (fun x c ->
-        if PosSet.mem (x, y) path
-        then (
-          let p = if c = 'S' then start_shape else c in
-          if p = '|' || (p = 'J' && !last = 'F') || (p = '7' && !last = 'L')
-          then count := !count + 1;
-          if p = 'F' || p = 'L' then last := p;
-          print_pipe c)
-        else if !count mod 2 = 1
-        then (
-          enclosed := !enclosed + 1;
-          print_char 'x')
-        else print_char ' ')
-      @@ List.of_seq
-      @@ String.to_seq line;
-      print_newline ())
+       let count = ref 0 in
+       List.iteri (fun x c ->
+         if PosSet.mem (x, y) path
+         then (
+           let p = if c = 'S' then start_shape else c in
+           if p = '|' || (p = 'J' && !last = 'F') || (p = '7' && !last = 'L')
+           then count := !count + 1;
+           if p = 'F' || p = 'L' then last := p;
+           print_pipe c)
+         else if !count mod 2 = 1
+         then (
+           enclosed := !enclosed + 1;
+           print_char 'x')
+         else print_char ' ')
+       @@ List.of_seq
+       @@ String.to_seq line;
+       print_newline ())
     lines;
   !enclosed
 ;;

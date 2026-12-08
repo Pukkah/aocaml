@@ -32,12 +32,12 @@ let part2 =
   let arr = Array.init (List.length cards) (fun _ -> ref 1) in
   List.mapi
     (fun i x ->
-      let tickets = !(arr.(i)) in
-      for j = 1 to x do
-        let k = arr.(i + j) in
-        k := !k + tickets
-      done;
-      tickets)
+       let tickets = !(arr.(i)) in
+       for j = 1 to x do
+         let k = arr.(i + j) in
+         k := !k + tickets
+       done;
+       tickets)
     cards
   |> List.fold_left ( + ) 0
 ;;

@@ -51,7 +51,7 @@ let max_r, max_g, max_b = 12, 13, 14
 let part1 =
   List.filter
     (fun (_, rounds) ->
-      List.exists (fun (r, g, b) -> r > max_r || g > max_g || b > max_b) rounds |> not)
+       List.exists (fun (r, g, b) -> r > max_r || g > max_g || b > max_b) rounds |> not)
     games
   |> List.fold_left (fun acc (id, _) -> acc + id) 0
 ;;
@@ -60,10 +60,10 @@ let part1 =
 let part2 =
   List.map
     (fun (_, rounds) ->
-      List.fold_left
-        (fun (ar, ag, ab) (r, g, b) -> max r ar, max g ag, max b ab)
-        (0, 0, 0)
-        rounds)
+       List.fold_left
+         (fun (ar, ag, ab) (r, g, b) -> max r ar, max g ag, max b ab)
+         (0, 0, 0)
+         rounds)
     games
   |> List.fold_left (fun acc (r, g, b) -> acc + (r * g * b)) 0
 ;;

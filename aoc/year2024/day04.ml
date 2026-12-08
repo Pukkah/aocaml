@@ -10,21 +10,22 @@ let xmas arr x y =
     let cases =
       List.filter_map
         (fun (dx, dy) ->
-          if (dx = -1 && x < term_len - 1)
+           if
+             (dx = -1 && x < term_len - 1)
              || (dx = 1 && x + term_len > Array.length arr)
              || (dy = -1 && y < term_len - 1)
              || (dy = 1 && y + term_len > Array.length arr.(x))
-          then None
-          else Some (dx, dy))
+           then None
+           else Some (dx, dy))
         directions
     in
     List.fold_left
       (fun acc (dx, dy) ->
-        acc
-        +
-        if Seq.for_all (fun (i, c) -> c = arr.((i * dx) + x).((i * dy) + y)) term
-        then 1
-        else 0)
+         acc
+         +
+         if Seq.for_all (fun (i, c) -> c = arr.((i * dx) + x).((i * dy) + y)) term
+         then 1
+         else 0)
       0
       cases)
 ;;
@@ -54,9 +55,10 @@ let part2 input =
           ; arr.(x + 1).(y + 1)
           ]
         in
-        if List.fold_left (fun acc c -> acc + if c = 'M' then 1 else 0) 0 around = 2
-           && List.fold_left (fun acc c -> acc + if c = 'S' then 1 else 0) 0 around = 2
-           && arr.(x - 1).(y - 1) <> arr.(x + 1).(y + 1)
+        if
+          List.fold_left (fun acc c -> acc + if c = 'M' then 1 else 0) 0 around = 2
+          && List.fold_left (fun acc c -> acc + if c = 'S' then 1 else 0) 0 around = 2
+          && arr.(x - 1).(y - 1) <> arr.(x + 1).(y + 1)
         then incr count)
     done
   done;

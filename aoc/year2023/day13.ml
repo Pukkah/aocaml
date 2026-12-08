@@ -63,20 +63,20 @@ let flip_tile n pattern =
   let x, y = n mod xlen, n / xlen in
   List.mapi
     (fun i s ->
-      if i = y
-      then String.mapi (fun j c -> if j = x then if c = '#' then '.' else '#' else c) s
-      else s)
+       if i = y
+       then String.mapi (fun j c -> if j = x then if c = '#' then '.' else '#' else c) s
+       else s)
     pattern
 ;;
 
 let part1 patterns =
   List.fold_left
     (fun acc pattern ->
-      acc
-      +
-      match find_reflections pattern |> List.hd with
-      | Row n -> n * 100
-      | Col n -> n)
+       acc
+       +
+       match find_reflections pattern |> List.hd with
+       | Row n -> n * 100
+       | Col n -> n)
     0
     patterns
 ;;
@@ -85,19 +85,19 @@ let part2 patterns =
   let reflections = List.map (fun p -> find_reflections p |> List.hd) patterns in
   List.fold_left2
     (fun acc pattern reflection ->
-      let next =
-        Array.init (get_pattern_size pattern) (fun i ->
-          pattern |> flip_tile i |> find_reflections)
-        |> Array.to_list
-        |> List.flatten
-        |> List.filter (( <> ) reflection)
-        |> List.hd
-      in
-      acc
-      +
-      match next with
-      | Row n -> n * 100
-      | Col n -> n)
+       let next =
+         Array.init (get_pattern_size pattern) (fun i ->
+           pattern |> flip_tile i |> find_reflections)
+         |> Array.to_list
+         |> List.flatten
+         |> List.filter (( <> ) reflection)
+         |> List.hd
+       in
+       acc
+       +
+       match next with
+       | Row n -> n * 100
+       | Col n -> n)
     0
     patterns
     reflections

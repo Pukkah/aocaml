@@ -28,3 +28,8 @@ setup.log
 
 # Local OPAM switch
 _opam/
+
+# Puzzle inputs (AoC asks not to publish them)
+input
+input*.txt
+inputs/

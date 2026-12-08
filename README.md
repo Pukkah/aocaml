@@ -18,4 +18,4 @@ dune exec aoc <YEAR> <DAY> [--stdin]
 ```
 
 > [!WARNING]
-> The `--stdin` flag is not supported by most puzzles and will ignore the input.
+> Some older puzzles (mostly 2016, 2017 and 2023) do not support `--stdin` and will ignore the input.

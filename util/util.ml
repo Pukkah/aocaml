@@ -41,3 +41,23 @@ let rec rotate =
   | [] :: t -> rotate t
   | l -> heads l :: rotate (tails l)
 ;;
+
+(** Find index of maximum element in an array *)
+let max_idx t ~compare =
+  let max = ref None in
+  Array.iteri
+    (fun i _ ->
+       match !max with
+       | None -> max := Some i
+       | Some j -> if compare t.(i) t.(j) > 0 then max := Some i)
+    t;
+  !max
+;;
+
+(* Show execution time *)
+let time f x =
+  let t = Sys.time () in
+  let fx = f x in
+  Printf.printf "Execution time: %fs\n" (Sys.time () -. t);
+  fx
+;;
